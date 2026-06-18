@@ -1,0 +1,26 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@using System.Security.Claims;
+@inject UserManager<ApplicationUser> userManager;
+
+<html>
+    <head></head>   
+    <body>
+
+    @{
+        var user=await userManager.GetUserAsync(User);
+    }
+
+    @if(user != null){
+   
+        <p>USER NAME:@user.UserName</p>
+    <p>Password:@user.Password</p>
+
+    }
+    <a asp-action="DisplayBookings" asp-controller="Home">MyBookings</a>
+    <a asp-action="EditUserProfile" asp-controller="Home">Edit</a>
+    <a asp-action="DeleteUserProfile" asp-controller="Home">Delete</a>
+    </body>
+</html>
+
+
+

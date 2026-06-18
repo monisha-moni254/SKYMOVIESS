@@ -1,0 +1,38 @@
+﻿
+@model IEnumerable<ApplicationUser>
+
+<html>
+
+    <body>
+
+         <table>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.UserName</td>
+                <td>@item.Password</td>
+                
+                @* @foreach(var i in item.Bookings)
+                {
+                    <td>@i.MovieName</td>
+                    <td>@i.Show</td>
+                    <td>@i.NoOfTickets</td>
+                }                 *@
+                <td><a asp-action="RemoveUser" asp-controller="Home"
+                       asp-route-UserId="@item.Id">Remove</a>
+                <td>
+                    <a asp-action="GetBookings" asp-controller="Home"
+                       asp-route-UserId="@item.Id">Get Bookings</a>
+                </td>
+            </tr>
+        }
+    </table>
+
+
+
+
+
+    </body>
+
+
+</html>

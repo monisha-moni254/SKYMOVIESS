@@ -1,0 +1,42 @@
+﻿@model ICollection<MovieDetail>
+
+
+<html>
+<body>
+
+
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>
+                MovieName  :@item.MovieName
+                Language  :@item.Language
+                Genre    :@item.Genre
+
+
+                <a asp-action="GetShows" asp-controller="Home"
+                   asp-route-MovieId="@item.MovieId">GetShows</a>
+
+                <a asp-action="EditMovie" asp-controller="Home"
+                   asp-route-MovieId="@item.MovieId">Edit Movie</a>
+
+                <a asp-action="DeleteMovie" asp-controller="Home"
+                   asp-route-MovieId="@item.MovieId" >Delete Movie</a>
+
+                
+            </li>
+
+        }
+
+
+    </ul>
+
+    <a asp-action="AddMovie" asp-controller="Home">Add Movie</a>
+
+</body>
+</html>
+
+
+
+
+

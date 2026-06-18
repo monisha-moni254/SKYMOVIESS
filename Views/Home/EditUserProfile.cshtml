@@ -1,0 +1,26 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@using System.Security.Claims;
+@inject UserManager<ApplicationUser> userManager;
+@model ApplicationUser
+<html>
+<head>
+</head>
+<body>
+
+@{
+    var user = await userManager.GetUserAsync(User);
+}
+
+<form asp-action="EditUserProfile" asp-controller="Home" method="post">
+
+    USERNAME:
+    <input type="text" name="UserName" asp-for="UserName" value="@user.UserName"/>
+    PASSWORD:
+        <input type="text" name="Password" asp-for="Password" value="@user.Password" />
+
+        <button type="submit">Submit</button>
+</form>
+
+
+</body>
+</html>

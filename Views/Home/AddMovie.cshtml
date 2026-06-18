@@ -1,0 +1,28 @@
+﻿@model MovieDetail
+
+
+
+<html>
+    <head>
+    </head>
+    <body>
+
+         <form asp-action="AddMovie" asp-controller="Home" method="post">
+         Enter Movie Name:
+         <input type="text" asp-for="MovieName"/>
+         Enter Language:
+         <input type="text" asp-for="Language"/>
+         Enter Genre:
+         <input type="text" asp-for="Genre"/>
+
+         
+
+         <button type="submit">Add Movie</button> 
+         </form>
+
+    </body>
+
+
+</html>
+
+

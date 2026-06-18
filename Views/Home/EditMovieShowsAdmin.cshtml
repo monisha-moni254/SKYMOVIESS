@@ -1,0 +1,22 @@
+﻿@model Show
+
+
+<html>
+
+    <body>
+
+
+        <form asp-action="EditMovieShowsAdmin" asp-controller="Home" method="post">
+        ShowID: <input type="number" asp-for="@Model.ShowId" value="@Model.ShowId" />
+
+        ShowDateTime : <input type="datetime" asp-for="@Model.ShowDateTime" value="@Model.ShowDateTime"/>
+
+        Tickets Available:<input type="number" asp-for="@Model.TicketsAvailable" value="@Model.TicketsAvailable"/>
+
+        <input type="number" asp-for="@Model.MovieId" value="@Model.MovieId" hidden/>
+
+        <button type="submit">Edit Show</button>
+        </form>
+
+    </body>
+</html>

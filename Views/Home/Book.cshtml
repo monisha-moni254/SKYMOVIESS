@@ -1,0 +1,143 @@
+﻿
+@model BookViewModel
+
+<html>
+<head>
+
+</head>
+    <body>
+     <p id="savedvalues"></p>
+
+    <form asp-action="Book" asp-controller="Home" method="post">
+        Movie Id:<input id="MovieId" asp-for="MovieId" type="text" value=@Model.MovieId />
+        Movie Name : <input id="MovieName" asp-for="MovieName" type="text" value=@Model.MovieName   />
+        <br/>
+
+        Select Show : <select id="Show" asp-for="Show" >
+            @foreach (var i in Model.Shows)
+            {
+                <option value="@i.ShowDateTime">@i.ShowDateTime</option>
+            }
+        </select>
+         <br/>
+        Enter no of tickets : <input id="tickets" asp-for="NoOfTickets" type="text"/>
+        <br/>
+        <button onclick="saveDetails()" type="submit"> Confirm Booking</button>
+
+       
+        </form>
+
+
+@* <script>
+                   const selectElement = document.querySelector('#Show');
+        
+
+        // 2. Add the event listener
+        selectElement.addEventListener('change', (event) => {
+            console.log("changed");
+            localStorage.setItem('Selecteditem', event.target.value);
+            // 3. Access the new value using event.target.value
+            // result.textContent = event.target.value;
+           
+        });
+
+
+
+              window.onload = function() {
+              //     console.log("HI");
+           //     var savedid = localStorage.getItem('MovieId'); *@
+           //      if (savedid) {
+           //          document.getElementById('MovieId').value = savedid;
+           //      }
+
+           //      var savedname = localStorage.getItem('MovieName');
+           //          if (savedname) {
+           //              document.getElementById('MovieName').value = savedname;
+           //          }
+
+           //              var savedtickets = localStorage.getItem('tickets');
+           //              if (savedtickets) {
+           //                  document.getElementById('tickets').value = savedtickets;
+           //              }
+
+           //              var savedshow =  localStorage.getItem('Showselected');
+           //              if (savedshow) {
+           //                      document.getElementById('Show').value =savedshow;
+           //                           console.log("$savedshow");
+           //              }
+           //              else{
+           //                  console.log("else $savedshow");
+           //              }
+           //              document.getElementById('savedvalues').textContent=savedshow;
+                   // document.addEventListener("DOMContentLoaded", function() {
+
+
+
+
+
+       //     var savedshow =  localStorage.getItem('Selecteditem');
+       //                  if (savedshow) {
+       //                      console.log(document.readyState);
+       //                      console.log(savedshow);
+       //                          document.getElementById('Show').value =savedshow;
+       //                               console.log(document.getElementById('Show').value);
+       //                               console.log(document.readyState);
+       //                  }
+       //                  else{
+       //                      console.log("else $savedshow");
+       //                  }
+       // });
+       // }
+
+
+    //     function saveDetails() {
+    //         var mid = document.getElementById('MovieId').value;
+    //         localStorage.setItem('MovieId', mid);
+    //         var mname= document.getElementById('MovieName').value;
+    //                localStorage.setItem('MovieName', mname);
+    //                    var nooftickets= document.getElementById('tickets').value;
+    //                    localStorage.setItem('tickets', nooftickets);
+    //                        var show1= document.getElementById('Show');
+    //                    var show=show1.value;
+    //                    localStorage.setItem('Showselected', show);
+
+            
+    //      }
+    // </script>
+
+
+
+    // @* @section Scripts{
+    //     <script type="text/javascript">
+    //               Get the value from local storage
+    //                   console.log("inside");
+    //             var savedValue = localStorage.getItem("mySelectLocalstorageValue"); 
+
+    //             Check if a value was found in local storage
+    //             if (savedValue) {
+    //                 Set the dropdown's value to the saved value
+    //                 $("#Show").val(savedValue); 
+    //             }
+
+    //             Optional: Add an event listener to update localStorage when the selection changes
+    //             $('#Show').change(function () {
+    //                 var currentValue = $(this).val();
+    //                 localStorage.setItem('mySelectLocalstorageValue', currentValue); 
+    //             });
+    //         });
+
+    //     </script>
+    // } *@
+
+
+        </body>
+</html>
+    
+
+
+
+
+
+
+
+   

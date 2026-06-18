@@ -1,0 +1,42 @@
+﻿@model ICollection<GetMoviesWithShowsModel>
+
+
+<html>
+<body>
+
+
+   
+    
+
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>
+                MovieName:@item.MovieName
+
+                Language: @item.Language
+
+                Genre: @item.Genre
+                ShowDateTime: @item.ShowDateTime
+                TicketsAvailable:@item.TicketsAvailable
+
+                
+
+                <a asp-action="EditMovieShowsAdmin" asp-controller="Home"
+                   asp-route-MovieId="@item.MovieId" asp-route-ShowId="@item.ShowId">Edit</a>
+
+                <a asp-action="DeleteMovieShowsAdmin" asp-controller="Home"
+                    asp-route-ShowId="@item.ShowId">Delete</a>
+            </li>
+        }     
+
+    </ul>
+
+    }
+
+
+    <a asp-action="AddShow" asp-controller="Home"
+           asp-route-MovieId=@ViewData["MovieId"] >Add Show</a>
+
+</body>
+</html>

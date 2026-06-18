@@ -1,0 +1,19 @@
+﻿
+@model LoginModel
+<html>
+    <head></head>   
+    <body>
+        <h1 align="center"> LOGIN</h1>
+
+    <form asp-controller="Home" asp-action="Login" method="post" asp-route-returnurl="@ViewData["ReturnUrl"]">
+        <input type="hidden" name="ReturnUrl" value="@ViewData["ReturnUrl"]" />
+        <label>Enter UserName:</label>
+        <input asp-for="UserName" type="text" />
+    <label>Enter Passowrd:</label>
+    <input asp-for="Password" type="text" />
+    <button type="submit">LOGIN</button>
+        <div asp-validation-summary="All"></div>
+    </form>
+   
+</body>
+</html>

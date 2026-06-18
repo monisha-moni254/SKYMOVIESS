@@ -1,0 +1,28 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@using System.Security.Claims;
+@inject UserManager<ApplicationUser> userManager;
+
+<html>
+<head>
+</head>
+<body>
+
+    @{
+        var user = await userManager.GetUserAsync(User);
+    }
+
+    @if (user != null)
+    {
+
+        <p>USER NAME:@user.UserName</p>
+        <p>Password:@user.Password</p>
+
+    }
+
+    Press Confirm to delete 
+    <form asp-action="DeleteUserProfile" asp-controller="Home" method="post">
+        <button type="submit">CONFIRM</button>
+        </form>
+
+</body>
+</html>

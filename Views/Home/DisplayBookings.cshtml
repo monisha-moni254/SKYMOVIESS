@@ -1,0 +1,21 @@
+﻿
+
+@model ICollection<Booking>
+
+
+<html>
+<head>
+</head>
+<body>
+    <ul>
+    @foreach(var item in Model)
+    {
+            <li>@item.BookingId    @item.MovieName    @item.Show  @item.NoOfTickets </li>
+            <a asp-action="EditBooking" asp-route-BookingId=@item.BookingId asp-controller="Home">Edit</a>
+            <a asp-action="DeleteBooking" asp-route-BookingId=@item.BookingId asp-controller ="Home">Delete</a>
+    }
+    </ul>
+    
+    
+</body>
+</html>

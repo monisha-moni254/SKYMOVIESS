@@ -1,0 +1,37 @@
+﻿@model EditBookingViewModel
+
+
+<html>
+
+<body>
+
+    <form asp-controller="Home" asp-action="EditBooking" method="post">
+
+        BookingId :=<input type="text" asp-for="BookingId" value="@Model.BookingId" hidden /> 
+        <br/>
+        MovieName : @Model.MovieName
+        <br/>
+        Show : 
+        Select Show : <select id="Show" asp-for="Show" value="@Model.Show">
+            @foreach (var i in Model.AvailableShows)
+            {
+                <option value="@i.ShowDateTime">@i.ShowDateTime</option>
+            }
+        </select>
+        NoOfTickets=<input type="text" asp-for="NoOfTickets" value="@Model.NoOfTickets" />
+
+        <input type="text" asp-for="MovieId" value="@Model.MovieId" hidden />
+        
+        <input type="text" asp-for="PrevNoOfTickets" value="@Model.NoOfTickets" hidden />
+        <input type="datetime" asp-for="PrevShowId" value="@Model.ShowId" hidden />
+        <button type="submit">Confirm changes</button>
+
+
+    </form>
+
+
+</body>
+
+
+
+</html>

@@ -1,0 +1,39 @@
+﻿
+
+
+
+@model IEnumerable<Booking>
+
+<html>
+
+    <body>
+
+         <table>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BookingId</td>
+                <td>@item.MovieName</td>
+                <td>@item.Show</td>
+                <td>@item.NoOfTickets</td>
+
+
+                               <td><a asp-action="RemoveBooking" asp-controller="Home"
+                       asp-route-bookingId="@item.BookingId">Remove</a>
+                <td>
+                   
+                </td>
+            </tr>
+        }
+    </table>
+
+
+
+
+
+    </body>
+
+
+</html>
+
+

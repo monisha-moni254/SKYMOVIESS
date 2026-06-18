@@ -1,0 +1,27 @@
+﻿@model Show
+
+<html>
+<head>
+</head>
+<body>
+    @{
+        TempData.Keep("movieid");
+    }
+    <form asp-action="AddShow" asp-controller="Home" method="post">
+        
+        Enter Show Date and Time:
+        <input type="datetime" asp-for="ShowDateTime" />
+       Movie ID:
+       <input  asp-for="MovieId" value=@ViewData["MovieId"] /> 
+       
+        <button type="submit">Add Show</button>
+
+
+    </form>
+
+</body>
+
+
+</html>
+
+

@@ -1,0 +1,50 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<SKYMOVIESS.Models.MovieListViewModel>
+@inject SignInManager<ApplicationUser> SignInManager
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+
+<html>
+    <head></head>   
+    <body>
+        <h1 align="center"> SKYMOVIES</h1>
+    @* <div align="right" float="left"> *@
+        
+
+        @* @if (!SignInManager.IsSignedIn(User))
+        {
+            <a asp-controller="Home" asp-action="Login" >Login</a>
+            <a asp-area="Identity" asp-page="/Account/Register">Register</a>
+        }
+        else
+        {
+            <a asp-controller="Home" asp-action="SignOut">SignOut</a>
+        } *@
+    </div>
+
+        <ul>
+        @foreach(var item in Model)
+        {
+            <li>@item.MovieId</li>
+            <li>@item.MovieName</li>
+            <li>@item.Language</li>
+            <li>@item.Genre</li>
+            <a asp-controller="Home" asp-action="Book" asp-route-MovieId=@item.MovieId>Book</a>
+        }
+        </ul>
+    
+       
+
+
+    </body>
+
+
+
+
+
+
+</html>
